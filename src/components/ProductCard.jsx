@@ -7,7 +7,7 @@ import useCartStore from '@/store/cartStore';
 
 export default function ProductCard({ product }) {
 
-  const { cartItems, addToCart, removeFromCart, clearCart } = useCartStore();
+  const { addToCart } = useCartStore();
   
   
   const router = useRouter();

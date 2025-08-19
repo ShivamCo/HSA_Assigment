@@ -3,11 +3,12 @@
 import { useState, useContext, useEffect } from 'react';
 import ProductDetails from '@/components/ProductDetails';
 import RecentlyViewed from '@/components/RecentlyViewed';
-import { CartContext } from '@/context/CartContext';
+import useCartStore from '@/store/cartStore';
 import useRecentlyViewedStore from '@/store/recentlyViewedStore';
 
 export default function ProductDetailsWrapper({ product }) {
-  const { addToCart } = useContext(CartContext);
+    const { cartItems, addToCart, removeFromCart, clearCart } = useCartStore();
+  
   const addRecentlyViewed = useRecentlyViewedStore((state) => state.addRecentlyViewed);
 
   // BUG 1: No default color selected (Fixed)

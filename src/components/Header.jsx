@@ -7,7 +7,7 @@ import useCartStore from '@/store/cartStore';
 
 
 const Header = () => {
-  const { cartItems, addToCart, removeFromCart, clearCart } = useCartStore();
+  const { cartItems } = useCartStore();
   
 
   // Calculate total items in cart
