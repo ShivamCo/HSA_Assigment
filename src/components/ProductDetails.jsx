@@ -25,6 +25,7 @@ const ProductDetails = ({
         {/* <img src={product.imageUrl} alt="" className="w-full h-auto" /> */}
         <Image
           src={product.imageUrl}
+          alt={product.name}
           width={0}
           height={0}
           className="w-full h-auto object-contain"
