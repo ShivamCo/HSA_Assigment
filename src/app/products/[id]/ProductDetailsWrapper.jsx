@@ -8,12 +8,12 @@ import { CartContext } from '@/context/CartContext';
 export default function ProductDetailsWrapper({ product }) {
   const { addToCart } = useContext(CartContext);
 
-  // BUG 1: No default color selected
-  const [selectedColor, setSelectedColor] = useState('');
-  const [selectedSize, setSelectedSize] = useState('');
+  // BUG 1: No default color selected (Fixed)
+ const [selectedColor, setSelectedColor] = useState(product.variants[0]?.color || '');
+  const [selectedSize, setSelectedSize] = useState(product.variants[0]?.sizes[0] || '');
 
-  // BUG 2: Always shows first variant's sizes regardless of selected color
-  const availableSizesForColor = product.variants[0]?.sizes || [];
+  // BUG 2: Always shows first variant's sizes regardless of selected color (fixed)
+  const [availableSizesForColor, setAvailableSizesForColor] = useState( product.variants[0]?.sizes || []);
 
   // BUG 6: Empty dependency array - won't reset when color changes
   useEffect(() => {
@@ -28,6 +28,17 @@ export default function ProductDetailsWrapper({ product }) {
     }
     addToCart(product, selectedColor, selectedSize);
   };
+
+  useEffect(() => {
+    const variant = product.variants.find((v) => v.color === selectedColor);
+    if (variant) {
+      setAvailableSizesForColor(variant.sizes);
+      setSelectedSize(variant.sizes[0]);
+    } else {
+      setAvailableSizesForColor([]);
+      setSelectedSize('');
+    }
+  }, [selectedColor, product.variants]);
 
   return (
     <>
