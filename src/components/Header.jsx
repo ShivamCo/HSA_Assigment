@@ -3,9 +3,12 @@
 // components/Header.js
 import React, { useContext } from 'react';
 import { CartContext } from '../context/CartContext'; // Import CartContext
+import useCartStore from '@/store/cartStore';
+
 
 const Header = () => {
-  const { cartItems } = useContext(CartContext); // Get cartItems from context
+  const { cartItems, addToCart, removeFromCart, clearCart } = useCartStore();
+  
 
   // Calculate total items in cart
   const totalItemsInCart = cartItems.reduce(

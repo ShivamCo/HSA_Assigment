@@ -1,22 +1,13 @@
 'use client';
 
-// components/RecentlyViewed.js
-import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import useRecentlyViewedStore from '@/store/recentlyViewedStore';
 
 const RecentlyViewed = () => {
-  const [recentlyViewedProducts, setRecentlyViewedProducts] = useState([]);
+  const recentlyViewedProducts = useRecentlyViewedStore((state) => state.viewedItems);
 
-  useEffect(() => {
-    // TODO: Implement logic to load recently viewed products from localStorage or cookies.
-    // Ensure only the last 3 unique products are shown.
-    // This component is currently a placeholder.
-    const storedProducts = []; // Replace with actual logic to retrieve from storage
-    setRecentlyViewedProducts(storedProducts);
-  }, []);
-
-  if (recentlyViewedProducts.length === 0) {
-    return null; // Don't render if no products have been viewed
+  if (!recentlyViewedProducts || recentlyViewedProducts.length === 0) {
+    return null; 
   }
 
   return (

@@ -4,9 +4,11 @@ import { useState, useContext, useEffect } from 'react';
 import ProductDetails from '@/components/ProductDetails';
 import RecentlyViewed from '@/components/RecentlyViewed';
 import { CartContext } from '@/context/CartContext';
+import useRecentlyViewedStore from '@/store/recentlyViewedStore';
 
 export default function ProductDetailsWrapper({ product }) {
   const { addToCart } = useContext(CartContext);
+  const addRecentlyViewed = useRecentlyViewedStore((state) => state.addRecentlyViewed);
 
   // BUG 1: No default color selected (Fixed)
  const [selectedColor, setSelectedColor] = useState(product.variants[0]?.color || '');
@@ -39,6 +41,12 @@ export default function ProductDetailsWrapper({ product }) {
       setSelectedSize('');
     }
   }, [selectedColor, product.variants]);
+
+   useEffect(() => {
+    if (product) {
+      addRecentlyViewed(product);
+    }
+  }, [product, addRecentlyViewed]);
 
   return (
     <>

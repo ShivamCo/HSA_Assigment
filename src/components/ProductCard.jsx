@@ -3,9 +3,13 @@
 import { useContext } from 'react';
 import { CartContext } from '../context/CartContext';
 import { useRouter } from 'next/navigation';
+import useCartStore from '@/store/cartStore';
 
 export default function ProductCard({ product }) {
-  const { addToCart } = useContext(CartContext);
+
+  const { cartItems, addToCart, removeFromCart, clearCart } = useCartStore();
+  
+  
   const router = useRouter();
 
   return (
